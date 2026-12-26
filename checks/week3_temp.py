@@ -109,18 +109,24 @@ def rounds_to_one_decimal():
                           help="Use round(number, 1) on your answer before printing it.")
 
 
-@check(converts_c_to_f)
+@check(converts_c_to_f, converts_f_to_c)
 def weather_descriptions():
-    """prints the right weather description for Celsius to Fahrenheit"""
-    cases = [(40, "very hot"), (36, "very hot"), (35, "warm"), (26, "warm"), (25, "mild"), (16, "mild"),
-             (15, "cold"), (6, "cold"), (5, "very cold"), (-10, "very cold")]
-    for c, want in cases:
-        found = _labels_in(_go("C", c))
+    """prints the right weather description, whichever way you convert"""
+    # Fahrenheit inputs are chosen so the Celsius value comes out exact (no rounding surprises)
+    cases = [("C", 40, 40, "very hot"), ("C", 36, 36, "very hot"), ("C", 35, 35, "warm"), ("C", 26, 26, "warm"),
+             ("C", 25, 25, "mild"), ("C", 16, 16, "mild"), ("C", 15, 15, "cold"), ("C", 6, 6, "cold"),
+             ("C", 5, 5, "very cold"), ("C", -10, -10, "very cold"),
+             ("F", 104, 40, "very hot"), ("F", 95, 35, "warm"), ("F", 86, 30, "warm"), ("F", 77, 25, "mild"),
+             ("F", 68, 20, "mild"), ("F", 59, 15, "cold"), ("F", 50, 10, "cold"), ("F", 41, 5, "very cold"),
+             ("F", 14, -10, "very cold")]
+    for direction, temp, celsius, want in cases:
+        found = _labels_in(_go(direction, temp))
+        where = f"{temp}°C" if direction == "C" else f"{temp}°F ({celsius}°C)"
         if not found:
-            raise Failure(f'for {c}°C, expected "{want.capitalize()}" but no weather description was printed',
-                          help="After converting Celsius to Fahrenheit, use if/elif/else to print the description.")
+            raise Failure(f'for {where}, expected "{want.capitalize()}" but no weather description was printed',
+                          help="Print the description after either conversion, based on the Celsius temperature.")
         if found != {want}:
-            raise Failure(f'for {c}°C, expected "{want.capitalize()}" but got {", ".join(sorted(found))}',
+            raise Failure(f'for {where}, expected "{want.capitalize()}" but got {", ".join(sorted(found))}',
                           help="Check the numbers in your if/elif/else, especially whether each one uses > or >=.")
 
 

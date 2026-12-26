@@ -10,13 +10,13 @@
   {
     "slug": "week3_temp",
     "title": "Week 3: Temperature Converter"
-  }
+  },
   {
     "slug": "week4_fizzbuzz",
     "title": "Week 4: FizzBuzz"
-  }
+  },
   {
-    "slug": "week4_fizzbuzextend",
+    "slug": "week4_fizzbuzzextend",
     "title": "Week 4 Extension: FizzBuzz Extend"
   }
 ]

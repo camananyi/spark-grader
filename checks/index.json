@@ -30,5 +30,17 @@
   {
     "slug": "week5_functions",
     "title": "Week 5: Functions practice"
+  },
+  {
+    "slug": "week5_fibonacci",
+    "title": "Week 5: Fibonacci"
+  },
+  {
+    "slug": "week5_fibonacciextend",
+    "title": "Week 5 Extension 1: Fibonacci, whole sequence"
+  },
+  {
+    "slug": "week5_fibonacciextend2",
+    "title": "Week 5 Extension 2: Fibonacci on one line"
   }
 ]

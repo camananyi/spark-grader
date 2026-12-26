@@ -5,7 +5,7 @@ import re
 from spark_grader import Failure, check, comments, crash_message, run, tree
 
 TITLE = "Week 4 Extension: FizzBuzz Extend"
-FILE = "week4_fizzbuzextend.py"
+FILE = "week4_fizzbuzzextend.py"
 FILLER_COMMENT = re.compile(r"^#\s*(line\s*\d*|code|comment|todo|\d+|stuff|here)?\s*$", re.I)
 # The order the program must ask its questions in (this must match the assignment)
 QUESTIONS = "the number to count to, the first divisor, its word, the second divisor, its word"
@@ -81,12 +81,12 @@ def _check_case(case):
 
 @check()
 def exists():
-    """week4_fizzbuzextend.py exists"""
+    """week4_fizzbuzzextend.py exists"""
 
 
 @check(exists)
 def compiles():
-    """week4_fizzbuzextend.py has no syntax errors"""
+    """week4_fizzbuzzextend.py has no syntax errors"""
     try:
         tree()
     except SyntaxError as e:

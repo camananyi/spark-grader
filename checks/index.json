@@ -18,5 +18,13 @@
   {
     "slug": "week4_fizzbuzzextend",
     "title": "Week 4 Extension: FizzBuzz Extend"
+  },
+  {
+    "slug": "week4_hourglass",
+    "title": "Week 4: Hourglass"
+  },
+  {
+    "slug": "week4_hourglassextend",
+    "title": "Week 4 Extension: Hourglass without nested loops"
   }
 ]

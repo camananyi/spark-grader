@@ -33,10 +33,12 @@ class _TooManySteps(Exception):
 
 
 class Result:
-    """What happened when the student's program ran."""
+    """What happened when the student's program ran.
+    output: everything on screen, prompts included. printed: only what the program printed."""
 
-    def __init__(self, output, error=None, line=None):
+    def __init__(self, output, error=None, line=None, printed=""):
         self.output = output
+        self.printed = printed
         self.error = error  # None when the program finished normally
         self.line = line
 
@@ -75,7 +77,14 @@ def run(inputs=()):
     """Run the student's program, typing each item of inputs when it calls input()."""
     queue = [str(x) for x in inputs]
     out = io.StringIO()
+    printed = io.StringIO()
     filename = _state["filename"]
+
+    class Tee(io.StringIO):
+        # print() goes to both the full screen and the printed-only copy; input() prompts only to the screen
+        def write(self, text):
+            printed.write(text)
+            return out.write(text)
 
     def fake_input(prompt=""):
         out.write(str(prompt))
@@ -103,7 +112,7 @@ def run(inputs=()):
     error = line = None
     try:
         code = compile(_state["source"], filename, "exec")
-        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+        with contextlib.redirect_stdout(Tee()), contextlib.redirect_stderr(out):
             sys.settrace(tracer)
             try:
                 exec(code, env)
@@ -124,7 +133,7 @@ def run(inputs=()):
             if frame.filename == filename:
                 line = frame.lineno
                 break
-    return Result(out.getvalue(), error, line)
+    return Result(out.getvalue(), error, line, printed.getvalue())
 
 
 def grade(filename, student_source, checks_source):
